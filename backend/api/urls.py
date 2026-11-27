@@ -1,6 +1,14 @@
 from django.urls import path
-from api.views import home
+from .views import *
+from rest_framework.routers import DefaultRouter
 
-urlpatterns = [
-    path('',home)
-]
+
+router=DefaultRouter()
+router.register('project',Projects_viwset,basename='project')
+urlpatterns=router.urls
+
+
+
+# urlpatterns = [
+#     path('',home)
+# ]

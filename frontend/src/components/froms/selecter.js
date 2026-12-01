@@ -21,7 +21,7 @@ export default function Selecter(props) {
                name={name} 
                control={control}
                render={({
-                  field:{onChange,Value},
+                  field:{onChange,value},
                   fieldState:{error},
                   formstate,
                   })=>(
@@ -29,7 +29,7 @@ export default function Selecter(props) {
                            labelId="demo-simple-select-filled-label"
                            id="demo-simple-select-filled"
                            onChange={onChange}
-                           value={Value}
+                           value={value}
                            >
                         <MenuItem value="">
                         <em>None</em>

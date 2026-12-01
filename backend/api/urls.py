@@ -7,8 +7,3 @@ router=DefaultRouter()
 router.register('project',Projects_viwset,basename='project')
 urlpatterns=router.urls
 
-
-
-# urlpatterns = [
-#     path('',home)
-# ]

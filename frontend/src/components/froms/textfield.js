@@ -1,4 +1,4 @@
-import * as React from "react";
+
 import TextField from "@mui/material/TextField";
 import { Controller } from "react-hook-form";
 
@@ -9,13 +9,13 @@ export default function Textfield(props) {
       name={name}
       control={control}
       render={({
-        field: { onChange, Value },
+        field: { onChange, value },
         fieldState: { error },
         formstate,
       }) => (
         <TextField
           onChange={onChange}
-          value={Value}
+          value={value}
           id="standard-basic"
           label={label}
           placeholder={placeholder}

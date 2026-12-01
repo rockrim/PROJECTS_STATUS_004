@@ -1,4 +1,4 @@
-import React from "react";
+
 import { Box, Button, Typography } from "@mui/material";
 import TextField from "./froms/textfield";
 import Selecter from "./froms/selecter";
@@ -20,7 +20,7 @@ const Create = () => {
       end_date: null,
    };
 
-   const { handleSubmit, reset, control } = useForm({ defaultValues });
+   const { handleSubmit, control } = useForm({ defaultValues });
 
    const submission = (data) => {
       const startDate = data.start_date ? dayjs(data.start_date).format("YYYY-MM-DD") : null;

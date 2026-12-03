@@ -14,12 +14,14 @@ export default function Textfield(props) {
         formstate,
       }) => (
         <TextField
-          onChange={onChange}
-          value={value}
-          id="standard-basic"
-          label={label}
-          placeholder={placeholder}
-          variant="standard"
+            onChange={onChange}
+            value={value}
+            id="standard-basic"
+            label={label}
+            placeholder={placeholder}
+            variant="standard"
+            error={!!error}
+            helperText={error?.message}
         />
       )}
     />

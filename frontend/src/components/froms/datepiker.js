@@ -8,13 +8,22 @@ export default function Date_Picker(props) {
             name={name}
             control={control}
             render={({
-                field:{onChange,value},
-                })=>(
-                <DatePicker 
+               field:{onChange,value},
+               fieldState: { error },
+               formstate,
+               })=>(
+               <DatePicker 
                   label={label} 
                   sx={{width:{width}}}  
-                  onChange={onChange}  
-                  value={value} />
+                  onChange={onChange}     
+                  value={value}
+                  slotProps={{
+                     textField:{
+                        error:!!error,
+                        helperText:error?.message,
+                        }
+                  }}
+               />
                )}
         />
     );

@@ -7,6 +7,7 @@ import Navbar from './components/navbar';
 import Edit from './components/edit'
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
+import Delete from './components/delete';
 
 
 function App() {  
@@ -23,7 +24,7 @@ function App() {
                   <Route path="/about" element={<About />} />
                   <Route path="/create" element={<Create />} />
                   <Route path="/edit/:id" element={<Edit />} />
-                  <Route path="/create" element={<Create />} />
+                  <Route path="/delete/:id" element={<Delete/>} />
                </Routes> 
                }
          />  

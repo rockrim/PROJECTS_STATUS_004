@@ -8,6 +8,9 @@ import { useForm } from "react-hook-form";
 import AxiosInstance from "./axios";
 import dayjs from "dayjs";
 import {useNavigate} from 'react-router-dom'
+import { yupResolver } from "@hookform/resolvers/yup"
+import * as yup from "yup"
+
 
 const Create = () => {
 
@@ -20,7 +23,17 @@ const Create = () => {
       end_date: null,
    };
 
-   const { handleSubmit, control } = useForm({ defaultValues });
+   
+   const schema = yup
+      .object({
+         name: yup.string().required('name is required'),
+         comments: yup.string(),
+         status: yup.string().required('status is required'),
+         start_date: yup.date().nullable(),
+         end_date: yup.date().nullable().min(yup.ref('start_date'), 'End date cannot be before start date'),
+      })
+
+   const { handleSubmit, control } = useForm({ defaultValues,resolver: yupResolver(schema ) });
 
    const submission = (data) => {
       const startDate = data.start_date ? dayjs(data.start_date).format("YYYY-MM-DD") : null;

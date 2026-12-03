@@ -13,15 +13,17 @@ export default function Multilinefield(props) {
           formstate,
           })=>(
            <TextField
-           onChange={onChange}
-           value={value}
-           id="standard-multiline-static"
-           label={label}
-           sx={{width:{width}}}
-           multiline
-           rows={1}
-           variant="standard"
-           placeholder={placeholder}
+               onChange={onChange}
+               value={value}
+               id="standard-multiline-static"
+               label={label}
+               sx={{width:{width}}}
+               multiline
+               rows={1}
+               variant="standard"
+               placeholder={placeholder}
+               error={!!error}
+               helperText={error?.message}
            />
         )}
       />

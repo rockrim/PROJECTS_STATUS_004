@@ -10,6 +10,17 @@ def home(request):
     return HttpResponse("Hello, World! This is Django Framework")
 
 
+class Project_manager_viwset(viewsets.ModelViewSet):
+    permission_classes = [permissions.AllowAny]
+    queryset = Project_manager.objects.all()
+    serializer_class = Project_manager_serializers
+
+    def list(self, request):
+         queryset = Project_manager.objects.all()  # Fetch fresh data instead of cached self.queryset
+         serializer = self.serializer_class(queryset, many=True)
+         return Response(serializer.data)
+
+
 class Projects_viwset(viewsets.ModelViewSet):
     permission_classes = [permissions.AllowAny]
     queryset = Project.objects.all()

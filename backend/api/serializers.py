@@ -5,3 +5,9 @@ class Projects_serializers (serializers.ModelSerializer):
     class Meta:
         model= Project
         fields = '__all__'
+
+
+class Project_manager_serializers (serializers.ModelSerializer):
+    class Meta:
+        model= Project_manager
+        fields = '__all__'        

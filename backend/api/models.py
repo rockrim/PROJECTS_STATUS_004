@@ -6,12 +6,19 @@ class Project_manager(models.Model):
    modified=models.DateTimeField(auto_now=True)
 
    def __str__(self):
-      return self.name   
+      return self.name  
 
-   
-# Create your models here.
+class Employees(models.Model):
+   name=models.CharField(max_length=100,unique=True)
+   modified=models.DateTimeField(auto_now=True)
+
+   def __str__(self):
+      return self.name      
+
+
 class Project(models.Model):
    name=models.CharField(max_length=100,unique=True)
+   employees=models.ManyToManyField(Employees,blank=True)
    project_manager=models.ForeignKey(Project_manager,on_delete=models.CASCADE, null=True,blank=True)
    start_date=models.DateField()
    end_date=models.DateField()

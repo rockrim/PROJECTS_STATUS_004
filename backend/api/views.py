@@ -20,6 +20,16 @@ class Project_manager_viwset(viewsets.ModelViewSet):
          serializer = self.serializer_class(queryset, many=True)
          return Response(serializer.data)
 
+class Employees_viwset(viewsets.ModelViewSet):
+    permission_classes = [permissions.AllowAny]
+    queryset = Employees.objects.all()
+    serializer_class = Employees_serializers
+
+    def list(self, request):
+         queryset = Employees.objects.all()  # Fetch fresh data instead of cached self.queryset
+         serializer = self.serializer_class(queryset, many=True)
+         return Response(serializer.data)
+
 
 class Projects_viwset(viewsets.ModelViewSet):
     permission_classes = [permissions.AllowAny]

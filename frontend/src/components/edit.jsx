@@ -4,6 +4,7 @@ import TextField from "./froms/textfield";
 import Selecter from "./froms/selecter";
 import Date_picker from "./froms/datepiker";
 import Multilinefield from "./froms/multilinefield";
+import MultiSelectField from "./froms/muliselectfield";
 import { useForm } from "react-hook-form";
 import AxiosInstance from "./axios";
 import dayjs from "dayjs";
@@ -12,9 +13,10 @@ import { useNavigate, useParams } from "react-router-dom";
 const Edit = () => {
   const myParams = useParams();
   const myId = myParams.id;
-
   const [projectManger, setProjectManager] = useState([]);
+  const [employees, setEmployees] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
+
   const hardcore_options = [
     { id: "", name: "None" },
     { id: "open", name: "Open" },
@@ -23,10 +25,12 @@ const Edit = () => {
   ];
 
   const navigate = useNavigate();
+
   const defaultValues = {
     name: "",
     project_manager: "",
     comments: "",
+    employees: [],
     status: "",
     start_date: null,
     end_date: null,
@@ -35,34 +39,41 @@ const Edit = () => {
   const { handleSubmit, setValue, control } = useForm({ defaultValues });
 
   const GetData = () => {
-    AxiosInstance.get("projectmanager/")
-      .then((res) => {
-        setProjectManager(res.data);
-        setIsLoading(false);
-      })
-      .catch((err) => {
-        console.error("Error fetching managers:", err);
-        setIsLoading(false);
-      });
+    Promise.all([
+      AxiosInstance.get("projectmanager/"),
+      AxiosInstance.get("employees/"),
+      AxiosInstance.get(`project/${myId}/`),
+    ])
+      .then(([pmRes, empRes, projectRes]) => {
+        setProjectManager(pmRes.data);
+        setEmployees(empRes.data);
 
-    AxiosInstance.get(`project/${myId}/`)
-      .then((res) => {
-        console.log(res.data);
-        setValue("name", res.data.name);
-        setValue("project_manager", res.data.project_manager);
-        setValue("comments", res.data.comments);
-        setValue("status", res.data.status);
-        setValue("start_date", res.data.start_date ? dayjs(res.data.start_date) : null);
-        setValue("end_date", res.data.end_date ? dayjs(res.data.end_date) : null);
+        const project = projectRes.data;
+        setValue("name", project.name);
+        setValue("project_manager", project.project_manager);
+        setValue("comments", project.comments);
+
+        // Handles both [1, 2] and [{ id: 1, name: "..." }] formats from Django
+        const employeeIds = Array.isArray(project.employees)
+          ? project.employees.map((emp) => (typeof emp === "object" ? emp.id : emp))
+          : [];
+        setValue("employees", employeeIds);
+
+        setValue("status", project.status);
+        setValue("start_date", project.start_date ? dayjs(project.start_date) : null);
+        setValue("end_date", project.end_date ? dayjs(project.end_date) : null);
+
+        setIsLoading(false);
       })
       .catch((err) => {
-        console.error("Error fetching project:", err);
+        console.error("Error fetching data:", err);
+        setIsLoading(false);
       });
   };
 
   useEffect(() => {
     GetData();
-  }, []);
+  }, [myId]);
 
   const submission = (data) => {
     const startDate = data.start_date
@@ -75,12 +86,13 @@ const Edit = () => {
     AxiosInstance.put(`project/${myId}/`, {
       name: data.name,
       project_manager: data.project_manager,
+      employees: data.employees, // Added employees to PUT request
       status: data.status,
       comments: data.comments,
       start_date: startDate,
       end_date: endDate,
     })
-      .then((res) => {
+      .then(() => {
         navigate("/");
       })
       .catch((err) => {
@@ -171,6 +183,22 @@ const Edit = () => {
                 control={control}
                 width={"30%"}
                 options={projectManger}
+              />
+            </Box>
+
+            <Box
+              sx={{
+                display: "flex",
+                justifyContent: "center",
+                marginBottom: "40px",
+              }}
+            >
+              <MultiSelectField
+                label="Employee"
+                name="employees" // Matched with defaultValues and setValue
+                control={control}
+                width={"30%"}
+                options={employees}
               />
             </Box>
 
